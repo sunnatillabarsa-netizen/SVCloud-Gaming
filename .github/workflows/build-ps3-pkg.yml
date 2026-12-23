@@ -22,6 +22,8 @@ jobs:
           echo "PS3DEV=$PS3DEV"
           echo "PSL1GHT=$PSL1GHT"
           ppu-gcc --version
+          ls -l "$PSL1GHT/ppu_rules"
+          grep -nE '^(clean|pkg):' "$PSL1GHT/ppu_rules" || true
 
       - name: Build PS3 ELF, SELF, and PKG
         working-directory: ps3-native
