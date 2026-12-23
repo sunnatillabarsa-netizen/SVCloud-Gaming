@@ -11,8 +11,10 @@ on:
 jobs:
   build-pkg:
     runs-on: ubuntu-latest
+
     container:
       image: mayo2853/ps3dev-latest:latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -24,17 +26,17 @@ jobs:
           ppu-gcc --version
           ls -l "$PSL1GHT/ppu_rules"
 
-      - name: Build PS3 ELF, SELF, and PKG
+      - name: Build PS3 ELF and SELF
         working-directory: ps3-native
         run: |
           rm -rf build
-          make pkg
+          make
 
-      - name: Upload PS3 PKG artifact
+      - name: Upload PS3 files
         uses: actions/upload-artifact@v4
         with:
-          name: ps3-cloud-gaming-pkg
+          name: ps3-cloud-gaming-build
           path: |
-            ps3-native/*.pkg
-            ps3-native/*.self
+            ps3-native/**/*.elf
+            ps3-native/**/*.self
           if-no-files-found: error
