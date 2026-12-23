@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080c12">
+  <title>PS3 Cloud Gaming</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23080c12'/%3E%3Crect x='4' y='4' width='24' height='24' rx='4' fill='none' stroke='%239be52d' stroke-width='2.5'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='16' font-weight='bold' text-anchor='middle' fill='%239be52d'%3EC%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="PS3 Cloud Gaming home">
+      <span class="brand-mark">C</span><span>PS3 <b>CLOUD</b></span>
+    </a>
+    <nav class="nav">
+      <a class="active" href="#home">Home</a><a href="#library">Discover</a><a href="#about">About</a>
+    </nav>
+    <div class="status"><i></i> SYSTEM READY</div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> YOUR CLOUD GAMING HUB</div>
+        <h1>PLAY MORE.<br><em>WAIT LESS.</em></h1>
+        <p class="lead">Your gateway to cloud gaming, built as an independent interface concept for PlayStation 3.</p>
+        <div class="actions">
+          <a class="button primary" href="https://play.geforcenow.com/" target="_blank" rel="noopener">OPEN GEFORCE NOW <span>↗</span></a>
+          <a class="button secondary" href="#library">EXPLORE LIBRARY</a>
+        </div>
+        <p class="fineprint">Streaming availability depends on device and browser support.</p>
+      </div>
+      <div class="hero-art" aria-label="Abstract cloud gaming artwork">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="cloud">☁</div><div class="play">▶</div>
+        <div class="art-label">CLOUD<br><b>GAMING</b></div>
+      </div>
+    </section>
+
+    <section class="section" id="library">
+      <div class="section-heading"><div><div class="eyebrow">START EXPLORING</div><h2>Discover your next game</h2></div><span class="section-note">QUICK ACCESS</span></div>
+      <div class="cards">
+        <article class="game-card featured">
+          <div class="game-visual visual-one"><span class="visual-tag">CLOUD PLATFORM</span><div class="visual-symbol">G</div></div>
+          <div class="card-info"><div><h3>GeForce NOW</h3><p>Cloud gaming service</p></div><a class="arrow" href="https://play.geforcenow.com/" target="_blank" rel="noopener" aria-label="Open GeForce NOW">↗</a></div>
+        </article>
+        <article class="game-card">
+          <div class="game-visual visual-two"><span class="visual-tag">YOUR LIBRARY</span><div class="visual-symbol">⌘</div></div>
+          <div class="card-info"><div><h3>My Library</h3><p>Coming in a later version</p></div><span class="lock">01</span></div>
+        </article>
+        <article class="game-card">
+          <div class="game-visual visual-three"><span class="visual-tag">CONNECTION</span><div class="visual-symbol">◉</div></div>
+          <div class="card-info"><div><h3>Network Check</h3><p>Connection tools planned</p></div><span class="lock">02</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="notice" id="about">
+      <div class="notice-icon">i</div>
+      <div><h3>Compatibility notice</h3><p>This is an interface prototype. PS3's legacy browser is not listed as a supported GeForce NOW browser. Opening the service does not guarantee login or game streaming. A native PS3 streaming client would require separate engineering and real-hardware testing.</p></div>
+    </section>
+  </main>
+  <footer><span>PS3 CLOUD GAMING <b>•</b> COMMUNITY CONCEPT</span><span>NOT AFFILIATED WITH NVIDIA OR SONY</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
