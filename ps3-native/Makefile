@@ -1,25 +1,18 @@
-#---------------------------------------------------------------------------------
-# Clear the implicit built in rules
-#---------------------------------------------------------------------------------
+# Clear implicit built-in rules
 .SUFFIXES:
-#---------------------------------------------------------------------------------
+
+# Check PSL1GHT
 ifeq ($(strip $(PSL1GHT)),)
-$(error "Please set PSL1GHT in your environment. export PSL1GHT=<path>")
+$(error Please set PSL1GHT in your environment)
 endif
 
-#---------------------------------------------------------------------------------
-# Package metadata (must be set before including ppu_rules)
-#---------------------------------------------------------------------------------
+# PS3 package metadata
 TITLE       := PS3 Cloud Gaming
 APPID       := PS3CLD001
 CONTENTID   := UP0001-$(APPID)_00-0000000000000000
 ICON0       := ICON0.PNG
 
-#---------------------------------------------------------------------------------
-# TARGET is the name of the output
-# BUILD is the directory where object files & intermediate files will be placed
-# SOURCES is a list of directories containing source code
-#---------------------------------------------------------------------------------
+# Build configuration
 TARGET      := ps3_cloud_gaming
 BUILD       := build
 SOURCES     := source
@@ -28,7 +21,8 @@ INCLUDES    :=
 
 CFLAGS      := -O2 -Wall -Wextra -std=gnu99 $(MACHDEP)
 CXXFLAGS    := $(CFLAGS)
-LDFLAGS     := $(MACHDEP) -Wl,-Map,$(notdir $@).map
+LDFLAGS     := -Wl,-Map,$(TARGET).map
 LIBS        := -lio -llv2 -lrt
 
+# PSL1GHT build rules
 include $(PSL1GHT)/ppu_rules
