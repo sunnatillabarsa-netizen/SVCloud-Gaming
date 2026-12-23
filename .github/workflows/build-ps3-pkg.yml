@@ -28,12 +28,8 @@ jobs:
       - name: Build PS3 ELF, SELF, and PKG
         working-directory: ps3-native
         run: |
-          rm -rf build ps3_cloud_gaming.elf
-          ps3_cloud_gaming.self
-          ps3_cloud_gaming.pkg
-          make ps3_cloud_gaming.pkg
-          ls -la *.pkg *.self *.elf 2>/dev/null || true
-
+  rm -rf build
+  make -C ps3-native
       - name: Upload PS3 PKG artifact
         uses: actions/upload-artifact@v4
         with:
