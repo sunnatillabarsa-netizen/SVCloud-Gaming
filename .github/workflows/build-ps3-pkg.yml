@@ -23,13 +23,13 @@ jobs:
           echo "PSL1GHT=$PSL1GHT"
           ppu-gcc --version
           ls -l "$PSL1GHT/ppu_rules"
-          grep -nE '^(clean|pkg):' "$PSL1GHT/ppu_rules" || true
 
       - name: Build PS3 ELF, SELF, and PKG
         working-directory: ps3-native
         run: |
-  rm -rf build
-  make -C ps3-native
+          rm -rf build
+          make pkg
+
       - name: Upload PS3 PKG artifact
         uses: actions/upload-artifact@v4
         with:
