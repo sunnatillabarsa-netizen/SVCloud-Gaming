@@ -1,0 +1,40 @@
+name: Build PS3 PKG (PSL1GHT)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ps3-native/**'
+      - '.github/workflows/build-ps3-pkg.yml'
+  workflow_dispatch:
+
+jobs:
+  build-pkg:
+    runs-on: ubuntu-latest
+    container:
+      image: mayo2853/ps3dev-latest:latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check toolchain
+        run: |
+          echo "PS3DEV=$PS3DEV"
+          echo "PSL1GHT=$PSL1GHT"
+          ppu-gcc --version
+
+      - name: Build PS3 ELF, SELF, and PKG
+        working-directory: ps3-native
+        run: |
+          make clean || true
+          make pkg
+          ls -la *.pkg *.self *.elf 2>/dev/null || true
+
+      - name: Upload PS3 PKG artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ps3-cloud-gaming-pkg
+          path: |
+            ps3-native/*.pkg
+            ps3-native/*.self
+          if-no-files-found: error
