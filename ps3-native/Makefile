@@ -1,17 +1,17 @@
 
 # ==========================================
-# SV CLOUD GAMING - PS3 MAKEFILE
+# SV CLOUD GAMING - PS3
 # PSL1GHT + Tiny3D
 # ==========================================
 
 .SUFFIXES:
 
-# Check PS3 SDK
+# Check PSL1GHT
 ifeq ($(strip $(PSL1GHT)),)
 $(error PSL1GHT is not set)
 endif
 
-# Portlibs directory
+# Portlibs
 ifeq ($(strip $(PORTLIBS)),)
 PORTLIBS := $(PS3DEV)/portlibs/ppu
 endif
@@ -45,11 +45,11 @@ CXXFLAGS := $(CFLAGS)
 # Linker flags
 LDFLAGS := $(MACHDEP) -Wl,-Map,$(TARGET).map
 
-
+# Libraries
 LIBS := -L$(TINY3D_PREFIX)/lib \
         -ltiny3d \
         -lgcm_sys \
-        -lreality \
+        -lrsx \
         -lsysutil \
         -lio \
         -llv2 \
@@ -87,7 +87,6 @@ export INCLUDE := \
     -I$(TINY3D_PREFIX)/include \
     -I$(CURDIR)/$(BUILD)
 
-# Build targets
 .PHONY: all clean pkg
 
 all: $(BUILD) $(OUTPUT).self
