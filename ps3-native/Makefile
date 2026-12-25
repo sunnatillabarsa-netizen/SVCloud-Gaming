@@ -1,9 +1,16 @@
+
 # Clear implicit rules
 .SUFFIXES:
 
 # Check PSL1GHT
 ifeq ($(strip $(PSL1GHT)),)
 $(error Please set PSL1GHT in your environment)
+endif
+
+# Tiny3D configuration
+TINY3D_PREFIX ?= $(PORTLIBS)
+ifeq ($(strip $(TINY3D_PREFIX)),)
+$(error PORTLIBS is not set. Set PORTLIBS to your PS3 portlibs directory)
 endif
 
 # PS3 package metadata
@@ -25,7 +32,7 @@ INCLUDES    :=
 CFLAGS      := -O2 -Wall -Wextra -std=gnu99 $(MACHDEP) $(LIBPSL1GHT_INC)
 CXXFLAGS    := $(CFLAGS)
 LDFLAGS     := $(MACHDEP) -Wl,-Map,$(TARGET).map
-LIBS        := -lio -llv2 -lrt
+LIBS        := -L$(TINY3D_PREFIX)/lib -ltiny3d -lio -llv2 -lrt
 
 # Build configuration
 ifneq ($(BUILD),$(notdir $(CURDIR)))
@@ -47,7 +54,9 @@ endif
 export OFILES := $(CPPFILES:.cpp=.o) $(CFILES:.c=.o)
 
 export INCLUDE := $(foreach dir,$(INCLUDES),-I$(CURDIR)/$(dir)) \
-                  $(LIBPSL1GHT_INC) -I$(CURDIR)/$(BUILD)
+                  $(LIBPSL1GHT_INC) \
+                  -I$(TINY3D_PREFIX)/include \
+                  -I$(CURDIR)/$(BUILD)
 
 .PHONY: all clean pkg
 
