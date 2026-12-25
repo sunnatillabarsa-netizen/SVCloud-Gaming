@@ -45,11 +45,16 @@ CXXFLAGS := $(CFLAGS)
 # Linker flags
 LDFLAGS := $(MACHDEP) -Wl,-Map,$(TARGET).map
 
+
 LIBS := -L$(TINY3D_PREFIX)/lib \
         -ltiny3d \
+        -lgcm_sys \
+        -lreality \
+        -lsysutil \
         -lio \
         -llv2 \
-        -lrt
+        -lrt \
+        -lm
 
 # ==========================================
 # BUILD CONFIGURATION
