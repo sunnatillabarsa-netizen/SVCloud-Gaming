@@ -2,16 +2,17 @@
 # Clear implicit rules
 .SUFFIXES:
 
-# Check PSL1GHT
+# PS3 toolchain
 ifeq ($(strip $(PSL1GHT)),)
 $(error Please set PSL1GHT in your environment)
 endif
 
-# Tiny3D configuration
-TINY3D_PREFIX ?= $(PORTLIBS)
-ifeq ($(strip $(TINY3D_PREFIX)),)
-$(error PORTLIBS is not set. Set PORTLIBS to your PS3 portlibs directory)
+# PORTLIBS fallback
+ifeq ($(strip $(PORTLIBS)),)
+PORTLIBS := $(PS3DEV)/portlibs/ppu
 endif
+
+TINY3D_PREFIX := $(PORTLIBS)
 
 # PS3 package metadata
 TITLE       := PS3 Cloud Gaming
@@ -19,7 +20,6 @@ APPID       := PS3CLD001
 CONTENTID   := UP0001-$(APPID)_00-0000000000000000
 ICON0       := $(CURDIR)/ICON0.PNG
 
-# Include PSL1GHT rules
 include $(PSL1GHT)/ppu_rules
 
 # Project configuration
@@ -34,7 +34,6 @@ CXXFLAGS    := $(CFLAGS)
 LDFLAGS     := $(MACHDEP) -Wl,-Map,$(TARGET).map
 LIBS        := -L$(TINY3D_PREFIX)/lib -ltiny3d -lio -llv2 -lrt
 
-# Build configuration
 ifneq ($(BUILD),$(notdir $(CURDIR)))
 
 export OUTPUT := $(CURDIR)/$(TARGET)
