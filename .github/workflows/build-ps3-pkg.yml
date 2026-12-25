@@ -20,31 +20,33 @@ jobs:
       image: mayo2853/ps3dev-latest:latest
 
     steps:
+      # 1. Download project
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check PS3 toolchain
+      # 2. Check PS3 SDK
+      - name: Check toolchain
         shell: bash
         run: |
-          set -euo pipefail
-
-          : "${PS3DEV:?PS3DEV is not set}"
-          : "${PSL1GHT:?PSL1GHT is not set}"
-
-          PORTLIBS="${PORTLIBS:-$PS3DEV/portlibs/ppu}"
-          echo "PORTLIBS=$PORTLIBS" >> "$GITHUB_ENV"
+          set -euxo pipefail
 
           echo "PS3DEV=$PS3DEV"
           echo "PSL1GHT=$PSL1GHT"
-          echo "PORTLIBS=$PORTLIBS"
 
           ppu-gcc --version
           test -f "$PSL1GHT/ppu_rules"
 
+      # 3. Install Tiny3D
       - name: Install Tiny3D
         shell: bash
         run: |
           set -euxo pipefail
+
+          export PORTLIBS="${PORTLIBS:-$PS3DEV/portlibs/ppu}"
+          echo "PORTLIBS=$PORTLIBS" >> "$GITHUB_ENV"
+
+          mkdir -p "$PORTLIBS/include"
+          mkdir -p "$PORTLIBS/lib"
 
           git clone --depth 1 \
             https://github.com/wargio/tiny3D.git \
@@ -53,21 +55,28 @@ jobs:
           make -C "$RUNNER_TEMP/tiny3D/lib" install
           make -C "$RUNNER_TEMP/tiny3D/libfont" install
 
+          echo "Checking Tiny3D files..."
+
           test -f "$PORTLIBS/include/tiny3d.h"
           test -f "$PORTLIBS/lib/libtiny3d.a"
 
+          echo "Tiny3D installed successfully!"
+
+      # 4. Build PS3 application
       - name: Build PS3 ELF, SELF, and PKG
         working-directory: ps3-native
         shell: bash
         run: |
           set -euxo pipefail
+
           make clean
           make pkg
 
+      # 5. Upload generated files
       - name: Upload PS3 PKG
         uses: actions/upload-artifact@v4
         with:
-          name: ps3-cloud-gaming-pkg
+          name: SV-Cloud-Gaming-PS3
           path: |
             ps3-native/*.pkg
             ps3-native/*.self
