@@ -8,6 +8,9 @@ on:
       - '.github/workflows/build-ps3-pkg.yml'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build-pkg:
     runs-on: ubuntu-latest
@@ -19,16 +22,43 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check toolchain
+      - name: Check PS3 toolchain
         run: |
           echo "PS3DEV=$PS3DEV"
           echo "PSL1GHT=$PSL1GHT"
+          echo "PORTLIBS=${PORTLIBS:-not set}"
           ppu-gcc --version
-          ls -l "$PSL1GHT/ppu_rules"
+          test -f "$PSL1GHT/ppu_rules"
+
+      - name: Install Tiny3D
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          # Use the container's PORTLIBS value when present.
+          # Otherwise use the standard PS3DEV portlibs/ppu location.
+          PORTLIBS="${PORTLIBS:-$PS3DEV/portlibs/ppu}"
+          echo "PORTLIBS=$PORTLIBS" >> "$GITHUB_ENV"
+          export PORTLIBS
+
+          mkdir -p "$PORTLIBS"
+
+          git clone --depth 1 https://github.com/wargio/tiny3D.git \
+            "$RUNNER_TEMP/tiny3D"
+
+          # Build and install only the libraries; skip optional samples.
+          make install -C "$RUNNER_TEMP/tiny3D/lib"
+          make install -C "$RUNNER_TEMP/tiny3D/libfont"
+
+          test -f "$PORTLIBS/include/tiny3d.h"
+          test -f "$PORTLIBS/lib/libtiny3d.a"
+
+          echo "Tiny3D header and library installed successfully."
 
       - name: Build PS3 ELF, SELF, and PKG
         working-directory: ps3-native
         run: |
+          set -e
           make clean
           make pkg
 
