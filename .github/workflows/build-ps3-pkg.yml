@@ -26,7 +26,7 @@ jobs:
           ppu-gcc --version
           ls -l "$PSL1GHT/ppu_rules"
 
-            - name: Build PS3 ELF, SELF, and PKG
+      - name: Build PS3 ELF, SELF, and PKG
         working-directory: ps3-native
         run: |
           make clean
