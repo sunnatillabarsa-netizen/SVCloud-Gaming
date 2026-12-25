@@ -1,4 +1,3 @@
-
 # Clear implicit rules
 .SUFFIXES:
 
@@ -23,7 +22,7 @@ SOURCES     := source
 DATA        :=
 INCLUDES    :=
 
-CFLAGS      := -O2 -Wall -Wextra -std=gnu99 $(MACHDEP)
+CFLAGS      := -O2 -Wall -Wextra -std=gnu99 $(MACHDEP) $(LIBPSL1GHT_INC)
 CXXFLAGS    := $(CFLAGS)
 LDFLAGS     := $(MACHDEP) -Wl,-Map,$(TARGET).map
 LIBS        := -lio -llv2 -lrt
