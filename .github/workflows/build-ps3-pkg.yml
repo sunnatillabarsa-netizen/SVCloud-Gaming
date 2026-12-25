@@ -1,3 +1,4 @@
+
 name: Build PS3 PKG (PSL1GHT)
 
 on:
@@ -23,42 +24,43 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Check PS3 toolchain
+        shell: bash
         run: |
+          set -euo pipefail
+
+          : "${PS3DEV:?PS3DEV is not set}"
+          : "${PSL1GHT:?PSL1GHT is not set}"
+
+          PORTLIBS="${PORTLIBS:-$PS3DEV/portlibs/ppu}"
+          echo "PORTLIBS=$PORTLIBS" >> "$GITHUB_ENV"
+
           echo "PS3DEV=$PS3DEV"
           echo "PSL1GHT=$PSL1GHT"
-          echo "PORTLIBS=${PORTLIBS:-not set}"
+          echo "PORTLIBS=$PORTLIBS"
+
           ppu-gcc --version
           test -f "$PSL1GHT/ppu_rules"
 
       - name: Install Tiny3D
         shell: bash
         run: |
-          set -euo pipefail
+          set -euxo pipefail
 
-          # Use the container's PORTLIBS value when present.
-          # Otherwise use the standard PS3DEV portlibs/ppu location.
-          PORTLIBS="${PORTLIBS:-$PS3DEV/portlibs/ppu}"
-          echo "PORTLIBS=$PORTLIBS" >> "$GITHUB_ENV"
-          export PORTLIBS
-
-          mkdir -p "$PORTLIBS"
-
-          git clone --depth 1 https://github.com/wargio/tiny3D.git \
+          git clone --depth 1 \
+            https://github.com/wargio/tiny3D.git \
             "$RUNNER_TEMP/tiny3D"
 
-          # Build and install only the libraries; skip optional samples.
-          make install -C "$RUNNER_TEMP/tiny3D/lib"
-          make install -C "$RUNNER_TEMP/tiny3D/libfont"
+          make -C "$RUNNER_TEMP/tiny3D/lib" install
+          make -C "$RUNNER_TEMP/tiny3D/libfont" install
 
           test -f "$PORTLIBS/include/tiny3d.h"
           test -f "$PORTLIBS/lib/libtiny3d.a"
 
-          echo "Tiny3D header and library installed successfully."
-
       - name: Build PS3 ELF, SELF, and PKG
         working-directory: ps3-native
+        shell: bash
         run: |
-          set -e
+          set -euxo pipefail
           make clean
           make pkg
 
